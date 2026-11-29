@@ -174,7 +174,7 @@ export function SubmitButton({
     <button
       type="submit"
       {...props}
-      className="w-full rounded-full bg-primary px-6 py-3.5 text-sm font-extrabold tracking-wide text-primary-foreground uppercase transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+      className="w-full rounded-full bg-primary px-6 py-3.5 text-sm font-extrabold tracking-wide text-primary-foreground uppercase transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer flex items-center justify-center"
     >
       {children}
     </button>

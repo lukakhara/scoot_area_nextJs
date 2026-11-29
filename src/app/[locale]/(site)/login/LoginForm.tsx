@@ -4,7 +4,7 @@ import { AuthField, SubmitButton } from "@/components/auth/AuthShell";
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Eye, EyeOff, Lock } from "lucide-react";
+import { Eye, EyeOff, Lock,LoaderCircle  } from "lucide-react";
 import { API_URL } from "@/lib/config";
 
 type Values = {
@@ -165,7 +165,7 @@ export default function LoginForm() {
       {serverError && <p className="text-sm text-red-600">{serverError}</p>}
 
       <SubmitButton disabled={loading}>
-        {loading ? "..." : t("submit")}
+        {loading ? <LoaderCircle className="size-4 animate-spin " /> : t("submit")}
       </SubmitButton>
     </form>
   );
