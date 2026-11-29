@@ -20,7 +20,7 @@ export default function LogoutButton() {
     <button
       type="button"
       onClick={handleLogout}
-      className="flex shrink-0 items-center gap-3 rounded-2xl px-4 py-3 text-xs font-bold tracking-wide text-destructive capitalcase hover:bg-secondary"
+      className="flex shrink-0 items-center gap-3 rounded-2xl px-4 py-3 text-xs font-bold tracking-wide text-destructive capitalcase hover:bg-secondary cursor-pointer"
     >
       <LogOut className="size-4" /> {t("logout")}
     </button>

@@ -9,6 +9,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCartStore } from "@/store/cartStore";
 import { useHydrated } from "@/hooks/useHydrated";
 import { cartKey, unitPrice, useCartProducts } from "@/hooks/useCartProducts";
+import AccountLink from "./AccountLink";
 
 export default function Header({}: {}) {
   const [open, setOpen] = useState(false);
@@ -134,7 +135,7 @@ export default function Header({}: {}) {
             {hydrated ? priceToPay.toFixed(2) : "0.00"}₾
           </button>
 
-          <Link
+          {/* <Link
             href="/login"
             className={cn(
               "flex size-8 rounded-full sm:flex items-center justify-center",
@@ -143,7 +144,9 @@ export default function Header({}: {}) {
             aria-label="Account"
           >
             <User size={20} color="black" />
-          </Link>
+          </Link> */}
+
+          <AccountLink></AccountLink>
 
           {cartOpen && <CartPopover onClose={() => setCartOpen(false)} />}
           <div
