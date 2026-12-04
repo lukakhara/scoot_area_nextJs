@@ -344,7 +344,7 @@ function CartPage() {
                   key={cartKey(item)}
                   className="grid grid-cols-[1fr_90px_80px_90px_44px] items-center gap-2 border-b px-4 py-4 last:border-b-0 sm:px-6 w-full text-[#5A5A5A] border-[#888888] text-[7.9px] md:text-[18px]"
                 >
-                  <div className="flex items-center gap-3 test">
+                  <div className="flex items-center gap-3 ">
                     {product?.images?.[0] ?
                     <Image
                       src={product?.images?.[0] }
