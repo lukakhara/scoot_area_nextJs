@@ -7,6 +7,7 @@ import type { ProductType } from "@/types/product";
 import type { ApiProduct, CartItem } from "@/types/cart";
 import { cn } from "@/lib/utils";
 import { API_URL } from "@/lib/config";
+import { Placeholder } from "@/components/ui/Placeholder";
 
 
 const DELIVERY_FEE = 50;
@@ -343,15 +344,18 @@ function CartPage() {
                   key={cartKey(item)}
                   className="grid grid-cols-[1fr_90px_80px_90px_44px] items-center gap-2 border-b px-4 py-4 last:border-b-0 sm:px-6 w-full text-[#5A5A5A] border-[#888888] text-[7.9px] md:text-[18px]"
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 test">
+                    {product?.images?.[0] ?
                     <Image
-                      src={product?.images?.[0] ?? "/scooterMobile.png"}
+                      src={product?.images?.[0] }
                       className="hidden size-32 shrink-0 rounded-xl border sm:flex bg-cover"
                       alt={product?.name ?? ""}
                       width={128}
                       height={128}
                     />
-
+                      :
+                      <Placeholder className="hidden size-32 shrink-0 rounded-xl border sm:flex" /  >
+                    }
                     <div className="min-w-0">
                       {product ? (
                         <>
