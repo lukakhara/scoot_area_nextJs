@@ -91,7 +91,8 @@ src/
 ## Author
 
 **Luka Kharaishvili** — Frontend developer, Tbilisi, Georgia
-[GitHub]([https://github.com/your-username](https://github.com/lukakhara)) · [LinkedIn]([https://linkedin.com/in/your-profile](https://www.linkedin.com/in/luka-kharaishvili-222066289/))
+[GitHub] https://github.com/lukakhara
+[LinkedIn] https://www.linkedin.com/in/luka-kharaishvili-222066289/
 
 ## License
 
