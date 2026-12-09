@@ -6,7 +6,9 @@ An electric scooter sales platform built with Next.js. Browse scooters, compare 
 
 Desktop:
 ![ScootArea desktop view](./docs/screenshot-desktop.png)
+
 Mobile:
+
 ![ScootArea mobile view](./docs/screenshot-mobile.png)
 
 
