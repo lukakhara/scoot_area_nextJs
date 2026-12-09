@@ -54,8 +54,8 @@ export function SortButton({
       />
 
       {showSortDropdown && (
-        <ul className="  bg-white border border-gray-400 rounded-sm flex flex-col justify-center gap-2  absolute z-999 py-2 text-nowrap  md:left-1/2 md:-translate-x-1/2 text-black
-        left-10 -translate-x-2/3">
+        <ul className=" bg-white border border-gray-400 rounded-sm flex flex-col justify-center gap-2  absolute z-999 py-2 text-nowrap  md:left-1/2 md:-translate-x-1/2 text-black
+        left-10 -translate-x-3/4">
           {sortOptions.map((item) => (
             <li
               key={item.text}
