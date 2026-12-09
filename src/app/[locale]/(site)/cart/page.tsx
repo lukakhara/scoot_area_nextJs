@@ -8,6 +8,7 @@ import type { ApiProduct, CartItem } from "@/types/cart";
 import { cn } from "@/lib/utils";
 import { API_URL } from "@/lib/config";
 import { Placeholder } from "@/components/ui/Placeholder";
+import { useRouter } from "@/i18n/navigation";
 
 const DELIVERY_FEE = 50;
 const FREE_DELIVERY_FROM = 1500;
@@ -72,6 +73,9 @@ function CartPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [orderId, setOrderId] = useState<string | null>(null);
+
+
+   const router = useRouter();
 
   // changes only when a product is added/removed, not when quantity changes
   const itemsKey = items.map(cartKey).sort().join(",");
@@ -315,12 +319,15 @@ function CartPage() {
   if (orderId !== null) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-2 bg-background px-5 text-center">
-        <h1 className="text-2xl font-bold uppercase">შეკვეთა მიღებულია</h1>
+        <h1 className="text-2xl font-bold uppercase ">შეკვეთა მიღებულია</h1>
         {orderId && (
           <p className="text-sm text-muted-foreground">
-            შეკვეთის ნომერი: {orderId}
+            შეკვეთის ნომერი: #{orderId}
           </p>
         )}
+        <button className="border text-[10.29px] md:text-[24px] px-4 py-2 rounded-full  md:pt-10 cursor-hover" onClick={() => router.push("/")}>
+          დაბრუნება მთავარ გვერდზე
+        </button>
       </div>
     );
   }
@@ -335,7 +342,7 @@ function CartPage() {
         <div className="mt-6 flex flex-col gap-8 md:flex-row">
           {/* Items */}
           <section className="w-full overflow-hidden rounded-2xl border border-[#888888]! bg-card">
-            <div className="grid grid-cols-[4fr_1fr_1fr_1fr_1fr] items-center gap-2 border-b-[0.5px] border-[#888888] px-4 py-4 text-[9px] tracking-wide text-[#212121] uppercase sm:px-6 sm:text-sm md:text-[22px]">
+            <div className="grid grid-cols-[4fr_1fr_1fr_1fr] items-center gap-2 border-b-[0.5px] border-[#888888] px-4 py-4 text-[9px] tracking-wide text-[#212121] uppercase sm:px-6 sm:text-sm md:text-[22px]">
               <span>პროდუქტი</span>
               <span>ფასი</span>
               <span>ცალი</span>
@@ -349,7 +356,7 @@ function CartPage() {
               return (
                 <div
                   key={cartKey(item)}
-                  className="grid w-full grid-cols-[4fr_1fr_1fr_1fr_1fr] items-center gap-2 border-b border-[#888888] px-4 py-4 text-[7.9px] text-[#5A5A5A] last:border-b-0 sm:px-6 md:text-[18px]"
+                  className="grid w-full grid-cols-[4fr_1fr_1fr_1fr_5px] items-center gap-2 border-b border-[#888888] px-2 py-2 md:px-4 md:py-4 text-[7.9px] text-[#5A5A5A] last:border-b-0 sm:px-6 md:text-[18px]"
                 >
                   <div className="flex items-center gap-3">
                     {image ? (
@@ -395,7 +402,7 @@ function CartPage() {
                   </div>
 
                   <div className="text-center text-[11px] sm:text-sm">
-                    <div className="flex items-center justify-center gap-2">
+                    <div className="flex items-center justify-center gap-0 md:gap-2">
                       <button
                         type="button"
                         aria-label="შემცირება"
@@ -536,7 +543,7 @@ function CartPage() {
             <hr />
 
             <div>
-              <div className="flex gap-4 border-b-[0.5px] border-[#888888] pb-6 md:pb-8">
+              <div className="flex flex-col md:flex-row gap-4 border-b-[0.5px] border-[#888888] pb-6 md:pb-8">
                 <Input
                   placeholder="ელ.ფოსტა"
                   type="email"

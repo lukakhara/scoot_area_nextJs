@@ -244,7 +244,7 @@ export default function Orders() {
                       <Package className="size-4" />
                     </span>
                     <div>
-                      <p className="font-extrabold">
+                      <p className="font-extrabold ">
                         {t("orderNumber", {
                           id: o.id.slice(0, 8).toUpperCase(),
                         })}
