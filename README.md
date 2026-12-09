@@ -2,8 +2,8 @@
 
 An electric scooter sales platform built with Next.js. Browse scooters, compare models, and view details in multiple languages.
 
-![ScootArea screenshot](./docs/screenshot.png)
-
+![ScootArea screenshot](./docs/Screenshot Desktop.png)
+![ScootArea screenshot](./docs/Screenshot mobile.png)
 **Live demo:** [your-demo-url] https://scoot-area-next-js.vercel.app/en
 
 ## Features
