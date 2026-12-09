@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -13,7 +14,7 @@ interface CarouselSectionHeaderProps {
   totalPages?: number;
 }
 
-export default  function CarouselSectionHeader({
+export default function CarouselSectionHeader({
   title,
   href,
   onPrev,
@@ -21,12 +22,16 @@ export default  function CarouselSectionHeader({
   canGoPrev,
   canGoNext,
 }: CarouselSectionHeaderProps) {
-   const t = useTranslations("HomePage");
-
+  const t = useTranslations("HomePage");
 
   return (
     <div className=" flex items-center justify-between gap-4">
-      <h2 className="text-[24px] font-bold tracking-wide uppercase sm:text-[40px]">
+      <h2
+        className={cn(
+          "font-bold tracking-wide uppercase sm:text-[40px]",
+          title === "აქსესუარები" ? "text-[21px]" : "text-[24px]",
+        )}
+      >
         {title}
       </h2>
       <div className="flex items-center gap-3">

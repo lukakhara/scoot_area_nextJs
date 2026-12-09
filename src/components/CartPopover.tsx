@@ -54,7 +54,7 @@ export default function CartPopover({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div className="absolute top-8 -right-15 z-50 mt-3 w-[min(92vw,420px)] rounded-2xl border border-gray-200 bg-card p-5 text-foreground shadow-xl ">
+    <div className="absolute top-8 right-0 md:-right-15 z-50 mt-3 w-[min(92vw,420px)]  rounded-2xl border border-gray-200 bg-card p-5 text-foreground shadow-xl ">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-extrabold tracking-tight capitalize">
           {t("title")}
