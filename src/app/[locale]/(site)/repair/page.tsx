@@ -7,7 +7,7 @@ export default async function Repair() {
 
   return (
     <div className="px-4 md:pl-[75px] md:pr-[70px] pt-10 md:pt-20 pb-30 lg:pt-12">
-      <h1 className="mb-4 max-w-xl text-[40px] font-bold tracking-tight capitalize sm:text-4xl lg:mb-8">
+      <h1 className="mb-4 max-w-xl text-[24px] md:text-[40px] font-bold tracking-tight capitalize sm:text-4xl lg:mb-8">
         {t("title")}
       </h1>
 

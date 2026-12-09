@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 import { API_URL } from "@/lib/config";
 import { Placeholder } from "@/components/ui/Placeholder";
 
-
 const DELIVERY_FEE = 50;
 const FREE_DELIVERY_FROM = 1500;
 
@@ -30,6 +29,12 @@ interface CheckoutForm {
   phone: string;
   acceptedTerms: boolean;
   email: string;
+}
+
+interface Address {
+  city: string;
+  street: string;
+  isDefault: boolean;
 }
 
 const emptyForm: CheckoutForm = {
@@ -161,7 +166,7 @@ function CartPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hasHydrated, itemsKey]);
 
-  // prefill from the logged-in user when checkout opens
+  // prefill contact details from the logged-in user when checkout opens
   useEffect(() => {
     if (!isOrdersPlaced) return;
     const controller = new AbortController();
@@ -180,7 +185,7 @@ function CartPage() {
           firstName: prev.firstName || user.firstName || "",
           lastName: prev.lastName || user.lastName || "",
           phone: prev.phone || user.phone || "",
-          email: prev.email || user?.email || "",
+          email: prev.email || user.email || "",
         }));
       } catch {
         // not logged in or aborted — user fills the form manually
@@ -190,7 +195,7 @@ function CartPage() {
     return () => controller.abort();
   }, [isOrdersPlaced]);
 
-  // prefill from the logged-in user when checkout opens
+  // prefill address from the user's default saved address when checkout opens
   useEffect(() => {
     if (!isOrdersPlaced) return;
     const controller = new AbortController();
@@ -202,13 +207,16 @@ function CartPage() {
           signal: controller.signal,
         });
         if (!res.ok) return;
+
         const { data } = await res.json();
-        const user = data.user ?? data;
-        const defaultAddress = user.find((a) => a.isDefault === true);
+        const addresses: Address[] = Array.isArray(data) ? data : [];
+        const defaultAddress = addresses.find((a) => a.isDefault);
+        if (!defaultAddress) return;
+
         setForm((prev) => ({
           ...prev,
-          city: prev.city || defaultAddress?.city || "",
-          street: prev.street || defaultAddress?.street || "",
+          city: prev.city || defaultAddress.city,
+          street: prev.street || defaultAddress.street,
         }));
       } catch {
         // not logged in or aborted — user fills the form manually
@@ -223,7 +231,7 @@ function CartPage() {
     if (!form.firstName.trim() || !form.lastName.trim())
       return "მიუთითეთ სახელი და გვარი";
     if (!form.phone.trim()) return "მიუთითეთ ტელეფონის ნომერი";
-    if (delivery === "DELIVERY" && !form.city.trim() && !form.street.trim()) {
+    if (delivery === "DELIVERY" && (!form.city.trim() || !form.street.trim())) {
       return "მიუთითეთ ქალაქი და ქუჩა";
     }
     if (!form.acceptedTerms) return "დაეთანხმეთ წესებსა და პირობებს";
@@ -234,10 +242,10 @@ function CartPage() {
     customerFirstName: form.firstName.trim(),
     customerLastName: form.lastName.trim(),
     customerPhone: form.phone.trim(),
-    customerEmail: form.email.trim(),
+    customerEmail: form.email.trim() || undefined,
     comment: form.comment.trim() || undefined,
     items: items.map((item) => ({
-      productType: item.productType.toLocaleUpperCase(),
+      productType: item.productType.toUpperCase(),
       productId: item.productId,
       quantity: item.quantity,
     })),
@@ -248,7 +256,7 @@ function CartPage() {
       ? {
           ...common,
           delivery: "DELIVERY" as const,
-          city: form.city,
+          city: form.city.trim(),
           street: form.street.trim(),
         }
       : {
@@ -298,7 +306,7 @@ function CartPage() {
 
   if (!hasHydrated) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center bg-background">
         <p className="text-muted-foreground">იტვირთება...</p>
       </div>
     );
@@ -306,10 +314,10 @@ function CartPage() {
 
   if (orderId !== null) {
     return (
-      <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-2 px-5 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-2 bg-background px-5 text-center">
         <h1 className="text-2xl font-bold uppercase">შეკვეთა მიღებულია</h1>
         {orderId && (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             შეკვეთის ნომერი: {orderId}
           </p>
         )}
@@ -317,49 +325,48 @@ function CartPage() {
     );
   }
 
-
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center w-full md:pt-20 md:pb-30 md:px-[75px] px-5 pt-8">
+    <div className="flex min-h-screen w-full flex-col items-center bg-background px-5 pt-8 md:px-[75px] md:pt-20 md:pb-30">
       <main className="w-full">
         <h1 className="text-[24px] font-bold tracking-tight uppercase sm:text-4xl">
           კალათა
         </h1>
 
-        <div className="mt-6 gap-8 flex flex-col md:flex-row">
+        <div className="mt-6 flex flex-col gap-8 md:flex-row">
           {/* Items */}
-          <section className="overflow-hidden rounded-2xl border bg-card w-[70%] border-[#888888]!">
-            <div className="grid grid-cols-[1fr_90px_80px_90px_44px] items-center gap-2 border-b-[0.5px] px-4 py-4 text-[9px] tracking-wide uppercase sm:px-6 sm:text-sm text-[#212121] md:text-[22px] border-[#888888]">
+          <section className="w-full overflow-hidden rounded-2xl border border-[#888888]! bg-card">
+            <div className="grid grid-cols-[4fr_1fr_1fr_1fr_1fr] items-center gap-2 border-b-[0.5px] border-[#888888] px-4 py-4 text-[9px] tracking-wide text-[#212121] uppercase sm:px-6 sm:text-sm md:text-[22px]">
               <span>პროდუქტი</span>
               <span>ფასი</span>
               <span>ცალი</span>
               <span>ჯამი</span>
-              <span />
             </div>
 
             {lines.map(({ item, product }) => {
               const old = product ? fullPrice(product) : null;
+              const image = product?.images?.[0];
 
               return (
                 <div
                   key={cartKey(item)}
-                  className="grid grid-cols-[1fr_90px_80px_90px_44px] items-center gap-2 border-b px-4 py-4 last:border-b-0 sm:px-6 w-full text-[#5A5A5A] border-[#888888] text-[7.9px] md:text-[18px]"
+                  className="grid w-full grid-cols-[4fr_1fr_1fr_1fr_1fr] items-center gap-2 border-b border-[#888888] px-4 py-4 text-[7.9px] text-[#5A5A5A] last:border-b-0 sm:px-6 md:text-[18px]"
                 >
-                  <div className="flex items-center gap-3 ">
-                    {product?.images?.[0] ?
-                    <Image
-                      src={product?.images?.[0] }
-                      className="hidden size-32 shrink-0 rounded-xl border sm:flex bg-cover"
-                      alt={product?.name ?? ""}
-                      width={128}
-                      height={128}
-                    />
-                      :
-                      <Placeholder className="hidden size-32 shrink-0 rounded-xl border sm:flex" /  >
-                    }
+                  <div className="flex items-center gap-3">
+                    {image ? (
+                      <Image
+                        src={image}
+                        alt={product?.name ?? ""}
+                        width={128}
+                        height={128}
+                        className="size-15 shrink-0 rounded-lg border object-cover sm:size-24 md:size-32 md:rounded-xl"
+                      />
+                    ) : (
+                      <Placeholder className="size-12 shrink-0 rounded-lg border sm:size-24 md:size-32 md:rounded-xl" />
+                    )}
                     <div className="min-w-0">
                       {product ? (
                         <>
-                          <p className="leading-[100%] md:leading-tight font-extrabold uppercase text-[#212121]">
+                          <p className="leading-[100%] font-extrabold text-[#212121] uppercase md:leading-tight">
                             {product.name}
                           </p>
                           {product.color && (
@@ -374,7 +381,7 @@ function CartPage() {
                     </div>
                   </div>
 
-                  <div className="text-[11px] sm:text-sm font-normal">
+                  <div className="text-[11px] font-normal sm:text-sm">
                     {old && (
                       <p className="text-muted-foreground line-through">
                         {format(old)}
@@ -409,11 +416,6 @@ function CartPage() {
                         +
                       </button>
                     </div>
-                    {old && (
-                      <p className="mt-0.5 text-[14px] font-normal text-[#EA2700]">
-                        მაქს.
-                      </p>
-                    )}
                   </div>
 
                   <p className="text-[11px] font-medium sm:text-sm">
@@ -426,7 +428,7 @@ function CartPage() {
                     onClick={() => removeItem(item.productType, item.productId)}
                     className="justify-self-end text-muted-foreground hover:text-sale"
                   >
-                    <Trash2 className="size-4" />
+                    <Trash2 className="size-[8.21px] md:size-4" />
                   </button>
                 </div>
               );
@@ -461,18 +463,17 @@ function CartPage() {
 
         {/* Checkout form */}
         {isOrdersPlaced && items.length > 0 && (
-          <section className="mt-10 w-full space-y-5 flex-1">
-            <div className="flex gap-8 flex-col md:flex-row">
+          <section className="mt-10 w-full flex-1 space-y-5">
+            <div className="flex flex-col gap-8 md:flex-row">
               <div className="flex-1">
                 <Select
                   value={form.city}
                   onChange={(v) => setField("city", v)}
                   options={["თბილისი"]}
                   disabled={delivery === "STORE_PICKUP"}
-                  
                 />
 
-                <div className="mt-4 text-sm flex md:items-center gap-2 flex-col md:flex-row items-start">
+                <div className="mt-4 flex flex-col items-start gap-2 text-sm md:flex-row md:items-center">
                   <Radio
                     label="ფილიალიდან გატანა"
                     checked={delivery === "STORE_PICKUP"}
@@ -485,15 +486,15 @@ function CartPage() {
                   />
                 </div>
 
-                <p className="text-xs leading-relaxed text-muted-foreground md:border-b-[0.5px] md:border-[#888888] border-none pb-6 mt-2 text-nowrap">
+                <p className="mt-2 border-none pb-6 text-xs leading-relaxed text-nowrap text-muted-foreground md:border-b-[0.5px] md:border-[#888888]">
                   მიტანის სერვისის საფასური - {DELIVERY_FEE}₾
                   <br />
                   მიტანის სერვისი უფასოა {FREE_DELIVERY_FROM}₾ შეკვეთის
                   შემთხვევაში
                 </p>
 
-                <div className="pt-6 flex flex-col gap-2 md:gap-4 w-full">
-                  <div className="flex gap-2 md:gap-8 flex-col md:flex-row">
+                <div className="flex w-full flex-col gap-2 pt-6 md:gap-4">
+                  <div className="flex flex-col gap-2 md:flex-row md:gap-8">
                     <Input
                       placeholder="მისამართი*"
                       disabled={delivery === "STORE_PICKUP"}
@@ -507,7 +508,7 @@ function CartPage() {
                     value={form.comment}
                     onChange={(v) => setField("comment", v)}
                   />
-                  <div className="flex gap-2 md:gap-8 flex-col md:flex-row">
+                  <div className="flex flex-col gap-2 md:flex-row md:gap-8">
                     <Input
                       placeholder="სახელი*"
                       value={form.firstName}
@@ -535,9 +536,10 @@ function CartPage() {
             <hr />
 
             <div>
-              <div className="border-b-[0.5px] border-[#888888] pb-6 md:pb-8 flex gap-4">
+              <div className="flex gap-4 border-b-[0.5px] border-[#888888] pb-6 md:pb-8">
                 <Input
                   placeholder="ელ.ფოსტა"
+                  type="email"
                   value={form.email}
                   onChange={(v) => setField("email", v)}
                 />
@@ -549,7 +551,7 @@ function CartPage() {
                 />
               </div>
 
-              <div className="flex md:gap-29 pt-6 md:pt-8 flex-col gap-6 md:flex-row">
+              <div className="flex flex-col gap-6 pt-6 md:flex-row md:gap-29 md:pt-8">
                 <label className="flex items-center gap-2 text-sm">
                   <input
                     type="checkbox"
@@ -559,7 +561,7 @@ function CartPage() {
                     }
                     className="size-4 accent-[oklch(0.62_0.16_150)]"
                   />
-                  <span className="underline text-nowrap">
+                  <span className="text-nowrap underline">
                     ვეთანხმები წესებსა და პირობებს
                   </span>
                 </label>
@@ -568,7 +570,7 @@ function CartPage() {
                   type="button"
                   disabled={submitting || !canCheckout}
                   onClick={placeOrder}
-                  className="w-full rounded-full border py-3.5 text-sm font-semibold transition-colors hover:border-primary hover:text-primary disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full rounded-full border py-3.5 text-sm font-semibold transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {submitting ? "იგზავნება..." : "შეკვეთის განთავსება"}
                 </button>
@@ -608,9 +610,12 @@ function OrderSummary({
 }) {
   return (
     <aside
-      className={`h-fit rounded-2xl border bg-card p-5 sm:p-6 ${className} flex-1 border-[#888888]! text-[11.17px] md:text-[18px]`}
+      className={cn(
+        "h-fit flex-1 rounded-2xl border border-[#888888]! bg-card p-5 text-[11.17px] sm:p-6 md:text-[18px]",
+        className,
+      )}
     >
-      <h2 className="text-[13.65px] md:text-[22px] font-extrabold tracking-tight uppercase border-b-[0.5px] border-[#888888]! pb-2">
+      <h2 className="border-b-[0.5px] border-[#888888]! pb-2 text-[13.65px] font-extrabold tracking-tight uppercase md:text-[22px]">
         შეკვეთის დეტალები
       </h2>
 
@@ -623,14 +628,14 @@ function OrderSummary({
           <dt className="text-muted-foreground">ფასდაკლება:</dt>
           <dd className="font-semibold">{format(discount)}</dd>
         </div>
-        <div className="flex items-center justify-between pb-4 border-b-[0.5px] border-[#888888]">
+        <div className="flex items-center justify-between border-b-[0.5px] border-[#888888] pb-4">
           <dt className="text-muted-foreground">მიტანა:</dt>
           <dd className="font-semibold">
             {deliveryFee > 0 ? format(deliveryFee) : "უფასო"}
           </dd>
         </div>
         <div className="flex items-center justify-between pt-4 pb-[79px]">
-          <dt className="text-muted-foreground text-nowrap">
+          <dt className="text-nowrap text-muted-foreground">
             გადასახდელი თანხა:
           </dt>
           <dd className="font-semibold">{format(total)}</dd>
@@ -641,7 +646,7 @@ function OrderSummary({
         <button
           type="button"
           disabled={disabled}
-          className="mt-6 w-full rounded-full bg-[oklch(0.62_0.16_150)] py-3.5 font-semibold text-primary-foreground transition-opacity hover:opacity-90 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          className="mt-6 w-full cursor-pointer rounded-full bg-[oklch(0.62_0.16_150)] py-3.5 font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           onClick={onSubmit}
         >
           ყიდვა
@@ -660,7 +665,7 @@ function Select({
   value: string;
   onChange: (value: string) => void;
   options: string[];
-  disabled: boolean;
+  disabled?: boolean;
 }) {
   return (
     <div className="relative w-full">
@@ -668,8 +673,8 @@ function Select({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className={cn(
-          "w-full appearance-none rounded-full border bg-transparent px-5 py-3 text-sm outline-none focus:border-primary ",
-          disabled ? "bg-gray-400 cursor-not-allowed" : "",
+          "w-full appearance-none rounded-full border bg-transparent px-5 py-3 text-sm outline-none focus:border-primary",
+          disabled && "cursor-not-allowed bg-gray-400",
         )}
         disabled={disabled}
       >
@@ -706,7 +711,7 @@ function Input({
       onChange={(e) => onChange(e.target.value)}
       className={cn(
         "w-full rounded-full border px-5 py-3 text-sm outline-none focus:border-primary",
-        disabled ? "bg-gray-400 cursor-not-allowed" : "",
+        disabled && "cursor-not-allowed bg-gray-400",
       )}
     />
   );

@@ -118,18 +118,17 @@ export default async function ProductDetailPage({
         >
           <div className="grid grid-cols-3 gap-4">
             <div
-              className={`relative col-span-3 overflow-hidden rounded-2xl w-full ${
-                isScooter ? "bg-card" : "bg-secondary p-4"
-              }`}
+              className={`relative col-span-3 overflow-hidden rounded-2xl w-full   
+              `}
             >
               {mainImage ? (
-                <div className="relative w-full h-[324px] md:h-[634px] md:w-full shadow-[0_-2px_10px_0_rgba(0,0,0,0.05),2px_5px_5px_0_rgba(0,0,0,0.05)] ">
+                <div className="relative w-full h-[324px] md:h-[634px] md:w-full shadow-[0_-2px_10px_0_rgba(0,0,0,0.05),2px_5px_5px_0_rgba(0,0,0,0.05)] rounded-2xl">
                   <ProductCardImage
                     src={mainImage}
                     alt={product.name}
                     fill
                     sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="object-cover min-w-full "
+                    className="object-cover min-w-full rounded-2xl  "
                   />
                 </div>
               ) : (
@@ -181,7 +180,7 @@ export default async function ProductDetailPage({
             </div>
 
             {isScooter && units ? (
-              <ul className="mt-8 space-y-3 rounded-2xl bg-[#F5F5F5] p-6 text-sm text-[#212121]">
+              <ul className="mt-8 space-y-3 rounded-2xl bg-[#F5F5F5] p-0 md:p-6 text-sm text-[#212121]">
                 {getScooterSpecs(product as Scooter, units, t).map(
                   ({ Icon, label, value }) => (
                     <li
@@ -192,7 +191,7 @@ export default async function ProductDetailPage({
                         <Icon className="size-4 shrink-0 text-foreground/70" />
                         {label}
                       </div>
-                      <span className="font-medium text-foreground">
+                      <span className="font-medium text-foreground text-nowrap">
                         {value}
                       </span>
                     </li>
@@ -264,7 +263,7 @@ export default async function ProductDetailPage({
             className={
               isScooter
                 ? "grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-                : "grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3"
+                : "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3"
             }
           >
             {!similar ? (

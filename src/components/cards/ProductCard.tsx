@@ -29,7 +29,7 @@ export async function ProductCard({ item }: { item: Product }) {
   const units: ProductUnits = {
     w: unitsT("w"),
     kmH: unitsT("kmH"),
-    y: unitsT("y"),
+    y: '',
     km: unitsT("km"),
     kg: unitsT("kg"),
   };
@@ -188,7 +188,7 @@ export async function ProductCard({ item }: { item: Product }) {
                 {label}
               </div>
 
-              <div className="text-black">
+              <div className="text-black ">
                 {item[propertyName]}
                 {unit ? ` ${unit}` : ""}
               </div>

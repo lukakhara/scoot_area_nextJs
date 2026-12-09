@@ -186,7 +186,7 @@ export default function ContactPage() {
                           target: "_blank",
                           rel: "noopener noreferrer",
                         })}
-                        className="flex items-center gap-3 hover:text-primary"
+                        className="flex items-center gap-3 hover:text-primary text-[18px]"
                       >
                         <Badge icon={icon} color={color} className="size-9 " />
                         {label}

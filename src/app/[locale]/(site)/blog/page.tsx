@@ -28,7 +28,7 @@ export default async function BlogPage({
   return (
     <div className="min-h-screen bg-background ">
       <main className="px-4 md:pl-[75px] md:pr-[70px] pt-10 md:pt-20 pb-30 lg:pt-12 gap-8">
-        <h1 className="text-3xl font-extrabold tracking-tight  sm:text-4xl">
+        <h1 className="text-[24px]  font-extrabold tracking-tight  md:text-[40px] ">
           {t("blog")}
         </h1>
 
