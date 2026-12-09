@@ -189,16 +189,25 @@ export default function Header({}: {}) {
             solid ? "bg-card" : "bg-brand-ink/95 text-primary-foreground",
           )}
         >
-          {NAV.map((item) => (
-            <Link
-              key={item.label}
-              href={item.to}
-              className="block py-1.5"
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {NAV.map((item) => {
+            const isActive =
+              pathname === item.to || pathname.startsWith(`${item.to}/`);
+
+            return (
+              <Link
+                key={item.label}
+                href={item.to}
+                className={cn(
+                  "block py-1.5",
+                  isActive ? "text-[#EA6200]" : "hover:text-[#20c997]",
+                )}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+          
         </nav>
       )}
     </header>
