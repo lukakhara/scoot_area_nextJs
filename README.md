@@ -2,7 +2,7 @@
 
 An electric scooter sales platform built with Next.js. Browse scooters, compare models, and view details in multiple languages.
 
-**Live demo:** [your-demo-url] https://scoot-area-next-js.vercel.app/en
+**Live demo:**  https://scoot-area-next-js.vercel.app/en
 
 Desktop:
 ![ScootArea desktop view](./docs/screenshot-desktop.png)
@@ -95,9 +95,9 @@ src/
 ## Author
 
 **Luka Kharaishvili** — Frontend developer, Tbilisi, Georgia
-[GitHub] https://github.com/lukakhara
+GitHub https://github.com/lukakhara
 
-[LinkedIn] https://www.linkedin.com/in/luka-kharaishvili-222066289/
+LinkedIn https://www.linkedin.com/in/luka-kharaishvili-222066289/
 
 ## License
 
