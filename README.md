@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ScootArea
+
+An electric scooter sales platform built with Next.js. Browse scooters, compare models, and view details in multiple languages.
+
+![ScootArea screenshot](./docs/screenshot.png)
+
+**Live demo:** [your-demo-url](https://your-demo-url)
+
+## Features
+
+- Scooter catalog with detail pages
+- Server-side rendering with the Next.js App Router
+- Multi-language support via `next-intl`
+- Fully custom UI components (no component library)
+- Responsive layout for mobile and desktop
+
+## Tech Stack
+
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **Internationalization:** next-intl
+- **Styling:** Tailwind CSS
+- **Deployment:** Vercel
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20+
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/your-username/scootarea.git
+cd scootarea
+npm install
+```
+
+### Environment Variables
+
+Create a `.env.local` file in the project root:
+
+```env
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
+
+### Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   └── [locale]/        # Localized routes
+├── components/          # Reusable UI components
+├── i18n/                # next-intl configuration
+├── messages/            # Translation files (en, ka, ...)
+└── lib/                 # Helpers and utilities
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command           | Description              |
+| ----------------- | ------------------------ |
+| `npm run dev`     | Start the dev server     |
+| `npm run build`   | Create a production build |
+| `npm start`       | Run the production build |
+| `npm run lint`    | Lint the codebase        |
 
-## Deploy on Vercel
+## Roadmap
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [ ] Cart and checkout flow
+- [ ] Search and filtering
+- [ ] Backend API and database
+- [ ] Automated tests
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Author
+
+**Luka Kharaishvili** — Frontend developer, Tbilisi, Georgia
+[GitHub](https://github.com/your-username) · [LinkedIn](https://linkedin.com/in/your-profile)
+
+## License
+
+MIT
